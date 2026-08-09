@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="gbuCBvP1utiuWv5TAocOjq96GgzrO1QiTu0NQ-UoFCw" />
+<title>Gift Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo+Black&family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#0a0a0c;
+    --weave-a:#131316;
+    --weave-b:#1c1c20;
+    --panel:#161619;
+    --border:#2b2b30;
+    --text-primary:#eae8e3;
+    --text-muted:#8a8a90;
+    --accent:#d81e2c;
+    --accent-dim:#5c1015;
+    --accent-rgb:216,30,44;
+    --font-display:'Oswald', sans-serif;
+    --font-body:'IBM Plex Mono', monospace;
+  }
+
+  body[data-theme="brutalist"]{
+    --bg-base:#f2f0e9;
+    --weave-a:#f2f0e9;
+    --weave-b:#f2f0e9;
+    --panel:#ffffff;
+    --border:#111111;
+    --text-primary:#111111;
+    --text-muted:#4a4a4a;
+    --accent:#ff3d1a;
+    --accent-dim:#7a1c0a;
+    --accent-rgb:255,61,26;
+    --font-display:'Archivo Black', sans-serif;
+    --font-body:'IBM Plex Mono', monospace;
+  }
+
+  body[data-theme="glass"]{
+    --bg-base:#0e0a1c;
+    --weave-a:#0e0a1c;
+    --weave-b:#0e0a1c;
+    --panel:rgba(255,255,255,0.06);
+    --border:rgba(255,255,255,0.18);
+    --text-primary:#f2eefc;
+    --text-muted:#b0a6d0;
+    --accent:#c084fc;
+    --accent-dim:#4c2a70;
+    --accent-rgb:192,132,252;
+    --font-display:'Poppins', sans-serif;
+    --font-body:'Poppins', sans-serif;
+  }
+
+  body[data-theme="terminal"]{
+    --bg-base:#020a02;
+    --weave-a:#020a02;
+    --weave-b:#020a02;
+    --panel:#03130a;
+    --border:#0f5c1f;
+    --text-primary:#4dff6b;
+    --text-muted:#2d8f42;
+    --accent:#4dff6b;
+    --accent-dim:#0f4a1c;
+    --accent-rgb:77,255,107;
+    --font-display:'Space Mono', monospace;
+    --font-body:'Space Mono', monospace;
+  }
+
+  body[data-theme="synthwave"]{
+    --bg-base:#170a2e;
+    --weave-a:#170a2e;
+    --weave-b:#170a2e;
+    --panel:#1f0f3d;
+    --border:#ff2e9a;
+    --text-primary:#f7e8ff;
+    --text-muted:#c79fe0;
+    --accent:#ff2e9a;
+    --accent-dim:#6b0f47;
+    --accent-rgb:255,46,154;
+    --font-display:'Orbitron', sans-serif;
+    --font-body:'IBM Plex Mono', monospace;
+  }
+
+  body[data-theme="minimal"]{
+    --bg-base:#fbfbfa;
+    --weave-a:#fbfbfa;
+    --weave-b:#fbfbfa;
+    --panel:#ffffff;
+    --border:#dcdcd8;
+    --text-primary:#1a1a1a;
+    --text-muted:#767672;
+    --accent:#1a1a1a;
+    --accent-dim:#5a5a5a;
+    --accent-rgb:26,26,26;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Space Grotesk', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html,body{
+    height:100%;
+    background:var(--bg-base);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+  }
+
+  body{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:64px 24px 140px;
+  }
+
+  /* carbon fiber weave */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-image:
+      repeating-linear-gradient(45deg, var(--weave-a) 0px, var(--weave-a) 4px, var(--weave-b) 4px, var(--weave-b) 8px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 4px, transparent 4px, transparent 8px);
+    background-size:16px 16px;
+    opacity:0.9;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:radial-gradient(ellipse at 50% 20%, rgba(var(--accent-rgb),0.06), transparent 60%),
+               radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.7), transparent 50%);
+  }
+
+  .content{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:760px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:18px;
+    font-weight:600;
+  }
+
+  .logo-wrap{
+    width:180px;
+    height:180px;
+    margin-bottom:8px;
+    filter:drop-shadow(0 0 22px rgba(var(--accent-rgb),0.18));
+  }
+
+  .logo-wrap svg{ width:100%; height:100%; display:block; }
+
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(28px, 5vw, 42px);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-align:center;
+    margin-top:22px;
+    color:var(--text-primary);
+  }
+
+  .subtitle{
+    font-size:13px;
+    color:var(--text-muted);
+    text-align:center;
+    margin-top:10px;
+    max-width:440px;
+    line-height:1.6;
+    letter-spacing:0.02em;
+  }
+
+  .divider{
+    width:56px;
+    height:2px;
+    background:var(--accent);
+    margin:32px 0 34px;
+  }
+
+  .tier-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+    width:100%;
+  }
+
+  .tier-btn{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text-primary);
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:18px 30px;
+    cursor:pointer;
+    min-width:150px;
+    transition:border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    clip-path:polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .tier-btn:hover{
+    border-color:var(--accent);
+    background:#1c1c1f;
+    transform:translateY(-2px);
+  }
+
+  .tier-btn.active{
+    border-color:var(--accent);
+    background:linear-gradient(180deg, #1d1d20, #161618);
+  }
+
+  .tier-btn.active::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:2px;
+    background:var(--accent);
+  }
+
+  .tier-btn .range{
+    display:block;
+    font-size:10px;
+    color:var(--text-muted);
+    letter-spacing:0.15em;
+    margin-top:4px;
+    font-family:var(--font-body);
+    font-weight:400;
+    text-transform:none;
+  }
+
+  .panels{
+    width:100%;
+    margin-top:36px;
+  }
+
+  .panel{
+    display:none;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(22,22,25,0.9), rgba(14,14,16,0.9));
+    padding:26px;
+    animation:reveal 0.25s ease;
+  }
+
+  .panel.show{ display:block; }
+
+  @keyframes reveal{
+    from{opacity:0; transform:translateY(-6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .panel-label{
+    font-size:10px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:16px;
+    font-weight:600;
+  }
+
+  .product-card{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    border:1px solid var(--border);
+    background:var(--bg-base);
+    padding:16px;
+  }
+
+  .product-icon{
+    width:56px;
+    height:56px;
+    flex-shrink:0;
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--panel);
+  }
+
+  .product-icon svg{ width:26px; height:26px; }
+
+  .product-info{ flex:1; min-width:0; }
+
+  .product-title{
+    font-family:var(--font-display);
+    font-size:14px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--text-primary);
+    margin-bottom:4px;
+  }
+
+  .product-note{
+    font-size:11px;
+    color:var(--text-muted);
+    line-height:1.5;
+  }
+
+  .product-link{
+    flex-shrink:0;
+    font-family:var(--font-display);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--bg-base);
+    background:var(--accent);
+    text-decoration:none;
+    padding:10px 16px;
+    white-space:nowrap;
+    transition:opacity 0.2s ease;
+  }
+
+  .product-link:hover{ opacity:0.82; }
+
+  .cash-row{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    border:1px solid var(--border);
+    background:var(--bg-base);
+    padding:20px;
+  }
+
+  .cash-row .product-note{ font-size:12px; }
+
+  /* warning box */
+  .warning-box{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    z-index:5;
+    max-width:300px;
+    background:#1a0507;
+    border:1px solid var(--accent);
+    box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.15), 0 10px 30px rgba(0,0,0,0.5);
+    padding:14px 16px;
+    display:flex;
+    gap:10px;
+  }
+
+  .warning-icon{
+    flex-shrink:0;
+    width:20px;
+    height:20px;
+    color:var(--accent);
+    margin-top:1px;
+  }
+
+  .warning-text{
+    font-size:11px;
+    line-height:1.55;
+    color:#f0b8bb;
+  }
+
+  .warning-text strong{
+    display:block;
+    color:var(--accent);
+    font-family:var(--font-display);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:10px;
+    margin-bottom:5px;
+  }
+
+  @media (max-width:520px){
+    .warning-box{ left:12px; right:12px; bottom:12px; max-width:none; }
+    .tier-btn{ flex:1 1 100%; }
+    .product-card{ flex-direction:column; align-items:flex-start; }
+    .product-link{ align-self:stretch; text-align:center; }
+  }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* gate screen */
+  #gate{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    background:var(--bg-base);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px;
+  }
+
+  #gate::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, var(--weave-a) 0px, var(--weave-a) 4px, var(--weave-b) 4px, var(--weave-b) 8px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 4px, transparent 4px, transparent 8px);
+    background-size:16px 16px;
+    opacity:0.9;
+    z-index:-1;
+  }
+
+  .gate-text{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(24px, 5.5vw, 46px);
+    line-height:1.25;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:var(--accent);
+    max-width:820px;
+    text-shadow:0 0 24px rgba(var(--accent-rgb),0.35);
+  }
+
+  .gate-ok{
+    margin-top:44px;
+    background:var(--accent);
+    color:var(--bg-base);
+    border:none;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    padding:16px 56px;
+    cursor:pointer;
+    clip-path:polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition:opacity 0.2s ease, transform 0.15s ease;
+  }
+
+  .gate-ok:hover{ opacity:0.85; transform:translateY(-2px); }
+
+  body.locked{ overflow:hidden; }
+  #site{ display:none; }
+  #site.revealed{ display:contents; }
+
+  .product-card + .product-card{ margin-top:12px; }
+
+  html, body, .tier-btn, .panel, .product-card, .cash-row, .warning-box, .product-link, .gate-ok, .style-wheel{
+    transition:background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* ============ THEME BACKGROUNDS ============ */
+
+  body[data-theme="brutalist"]::before{
+    background-image:radial-gradient(#111111 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+    opacity:0.35;
+  }
+  body[data-theme="brutalist"]::after{ background:none; }
+  body[data-theme="brutalist"] #gate::before{
+    background-image:radial-gradient(#111111 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+    opacity:0.35;
+  }
+
+  body[data-theme="glass"]::before{ background-image:none; }
+  body[data-theme="glass"]::after{
+    background:
+      radial-gradient(circle at 18% 20%, rgba(192,132,252,0.35), transparent 42%),
+      radial-gradient(circle at 82% 15%, rgba(96,165,250,0.28), transparent 45%),
+      radial-gradient(circle at 55% 90%, rgba(244,114,182,0.25), transparent 50%);
+    filter:blur(50px);
+  }
+  body[data-theme="glass"] #gate::before{
+    background:
+      radial-gradient(circle at 18% 20%, rgba(192,132,252,0.35), transparent 42%),
+      radial-gradient(circle at 82% 15%, rgba(96,165,250,0.28), transparent 45%),
+      radial-gradient(circle at 55% 90%, rgba(244,114,182,0.25), transparent 50%);
+    filter:blur(50px);
+    opacity:1;
+  }
+
+  body[data-theme="terminal"]::before{
+    background-image:repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 1px, transparent 1px, transparent 3px);
+    background-size:100% 3px;
+    opacity:0.6;
+  }
+  body[data-theme="terminal"]::after{
+    background:radial-gradient(ellipse at 50% 40%, rgba(77,255,107,0.07), transparent 70%);
+  }
+  body[data-theme="terminal"] #gate::before{
+    background-image:repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 1px, transparent 1px, transparent 3px);
+    background-size:100% 3px;
+    opacity:0.6;
+  }
+
+  body[data-theme="synthwave"]::before{
+    background-image:
+      linear-gradient(180deg, rgba(255,46,154,0.18), transparent 45%),
+      repeating-linear-gradient(90deg, rgba(255,46,154,0.18) 0px, rgba(255,46,154,0.18) 1px, transparent 1px, transparent 44px),
+      repeating-linear-gradient(0deg, rgba(255,46,154,0.12) 0px, rgba(255,46,154,0.12) 1px, transparent 1px, transparent 44px);
+    opacity:0.7;
+  }
+  body[data-theme="synthwave"]::after{
+    background:radial-gradient(ellipse at 50% 0%, rgba(255,110,220,0.3), transparent 60%);
+  }
+  body[data-theme="synthwave"] #gate::before{
+    background-image:
+      linear-gradient(180deg, rgba(255,46,154,0.18), transparent 45%),
+      repeating-linear-gradient(90deg, rgba(255,46,154,0.18) 0px, rgba(255,46,154,0.18) 1px, transparent 1px, transparent 44px),
+      repeating-linear-gradient(0deg, rgba(255,46,154,0.12) 0px, rgba(255,46,154,0.12) 1px, transparent 1px, transparent 44px);
+    opacity:0.7;
+  }
+
+  body[data-theme="minimal"]::before{ background:none; }
+  body[data-theme="minimal"]::after{ background:none; }
+  body[data-theme="minimal"] #gate::before{ background:none; }
+
+  /* ============ THEME SHAPES: buttons ============ */
+
+  body[data-theme="brutalist"] .tier-btn,
+  body[data-theme="brutalist"] .gate-ok{
+    clip-path:none;
+    border:3px solid var(--border);
+    border-radius:0;
+    box-shadow:5px 5px 0 var(--accent);
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  body[data-theme="brutalist"] .tier-btn:hover,
+  body[data-theme="brutalist"] .gate-ok:hover{
+    transform:translate(-3px,-3px);
+    box-shadow:8px 8px 0 var(--accent);
+    background:var(--panel);
+  }
+  body[data-theme="brutalist"] .tier-btn.active{
+    transform:translate(3px,3px);
+    box-shadow:2px 2px 0 var(--accent);
+    background:var(--panel);
+  }
+
+  body[data-theme="glass"] .tier-btn,
+  body[data-theme="glass"] .gate-ok{
+    clip-path:none;
+    border-radius:16px;
+    background:rgba(255,255,255,0.07);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+  }
+  body[data-theme="glass"] .tier-btn:hover,
+  body[data-theme="glass"] .gate-ok:hover{ background:rgba(255,255,255,0.13); }
+  body[data-theme="glass"] .tier-btn.active{ background:rgba(192,132,252,0.18); }
+
+  body[data-theme="terminal"] .tier-btn,
+  body[data-theme="terminal"] .gate-ok{
+    clip-path:none;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    text-transform:none;
+  }
+  body[data-theme="terminal"] .tier-btn:hover,
+  body[data-theme="terminal"] .gate-ok:hover{ background:rgba(77,255,107,0.08); }
+  body[data-theme="terminal"] .tier-btn.active{ background:rgba(77,255,107,0.12); }
+
+  body[data-theme="synthwave"] .tier-btn,
+  body[data-theme="synthwave"] .gate-ok{
+    clip-path:none;
+    border-radius:3px;
+    border:2px solid var(--accent);
+    box-shadow:0 0 14px rgba(255,46,154,0.55), inset 0 0 14px rgba(255,46,154,0.15);
+  }
+  body[data-theme="synthwave"] .tier-btn:hover,
+  body[data-theme="synthwave"] .gate-ok:hover{
+    box-shadow:0 0 22px rgba(255,46,154,0.85), inset 0 0 18px rgba(255,46,154,0.25);
+  }
+
+  body[data-theme="minimal"] .tier-btn,
+  body[data-theme="minimal"] .gate-ok{
+    clip-path:none;
+    border-radius:2px;
+    border:1px solid var(--border);
+    background:transparent;
+    box-shadow:none;
+    font-weight:500;
+  }
+  body[data-theme="minimal"] .tier-btn:hover,
+  body[data-theme="minimal"] .gate-ok:hover{ background:var(--text-primary); color:var(--bg-base); transform:none; }
+  body[data-theme="minimal"] .tier-btn.active{ background:var(--text-primary); color:var(--bg-base); }
+
+  /* ============ THEME SHAPES: panels & cards ============ */
+
+  body[data-theme="brutalist"] .panel,
+  body[data-theme="brutalist"] .product-card,
+  body[data-theme="brutalist"] .cash-row{
+    border:3px solid var(--border);
+    box-shadow:6px 6px 0 var(--border);
+    background:var(--panel);
+  }
+  body[data-theme="brutalist"] .warning-box{
+    border:3px solid var(--border);
+    box-shadow:6px 6px 0 var(--accent);
+    background:#fff2ee;
+  }
+  body[data-theme="brutalist"] .warning-text{ color:#111111; }
+  body[data-theme="brutalist"] .style-wheel{ border-radius:0; border:3px solid var(--border); box-shadow:4px 4px 0 var(--border); }
+  body[data-theme="brutalist"] .style-label{ border-radius:0; border:2px solid var(--border); }
+  body[data-theme="brutalist"] .product-link{ border-radius:0; }
+
+  body[data-theme="glass"] .panel,
+  body[data-theme="glass"] .product-card,
+  body[data-theme="glass"] .cash-row{
+    border-radius:18px;
+    background:rgba(255,255,255,0.05);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+  }
+  body[data-theme="glass"] .warning-box{
+    border-radius:16px;
+    background:rgba(255,255,255,0.08);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+  }
+  body[data-theme="glass"] .product-icon{ border-radius:12px; background:rgba(255,255,255,0.08); }
+  body[data-theme="glass"] .product-link{ border-radius:999px; }
+  body[data-theme="glass"] .style-wheel{ background:rgba(255,255,255,0.08); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  body[data-theme="glass"] .style-label{ border-radius:10px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); background:rgba(255,255,255,0.08); }
+
+  body[data-theme="terminal"] .panel,
+  body[data-theme="terminal"] .product-card,
+  body[data-theme="terminal"] .cash-row{
+    border-radius:0;
+    background:rgba(0,0,0,0.3);
+  }
+  body[data-theme="terminal"] .warning-box{ background:#03130a; }
+  body[data-theme="terminal"] .warning-text{ color:#8fffa0; }
+  body[data-theme="terminal"] .product-icon{ border-radius:0; background:rgba(77,255,107,0.06); }
+  body[data-theme="terminal"] .product-link{ border-radius:0; text-transform:none; }
+  body[data-theme="terminal"] .style-wheel{ border-radius:0; }
+
+  body[data-theme="synthwave"] .panel,
+  body[data-theme="synthwave"] .product-card,
+  body[data-theme="synthwave"] .cash-row{
+    border-radius:4px;
+    border-color:rgba(255,46,154,0.4);
+    background:rgba(31,15,61,0.7);
+  }
+  body[data-theme="synthwave"] .warning-box{ box-shadow:0 0 0 1px rgba(255,46,154,0.3), 0 0 24px rgba(255,46,154,0.35); }
+  body[data-theme="synthwave"] .product-icon{ border-radius:4px; }
+  body[data-theme="synthwave"] .product-link{ border-radius:3px; }
+  body[data-theme="synthwave"] .style-wheel{ box-shadow:0 0 14px rgba(255,46,154,0.5); }
+  body[data-theme="synthwave"] h1{ text-shadow:0 0 18px rgba(255,46,154,0.6); }
+
+  body[data-theme="minimal"] .panel,
+  body[data-theme="minimal"] .product-card,
+  body[data-theme="minimal"] .cash-row{
+    border-radius:2px;
+    box-shadow:none;
+    background:var(--panel);
+  }
+  body[data-theme="minimal"] .warning-box{ box-shadow:none; background:#ffffff; border-color:var(--accent); }
+  body[data-theme="minimal"] .warning-text{ color:#3a3a3a; }
+  body[data-theme="minimal"] .product-icon{ border-radius:2px; background:#f4f4f2; }
+  body[data-theme="minimal"] .product-link{ border-radius:2px; }
+  body[data-theme="minimal"] .style-wheel{ box-shadow:none; }
+  body[data-theme="minimal"] .logo-wrap{ filter:none; }
+
+  /* style wheel */
+  .style-wheel{
+    position:fixed;
+    top:20px;
+    left:20px;
+    z-index:60;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--panel);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+
+  .style-wheel:hover{ border-color:var(--accent); }
+
+  .style-wheel svg{
+    width:28px;
+    height:28px;
+    transition:transform 0.5s ease;
+  }
+
+  .style-wheel.spin svg{ transform:rotate(360deg); }
+
+  .style-label{
+    position:fixed;
+    top:26px;
+    left:78px;
+    z-index:60;
+    font-family:var(--font-display);
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:6px 10px;
+    opacity:0;
+    transform:translateX(-8px);
+    transition:opacity 0.3s ease, transform 0.3s ease;
+    pointer-events:none;
+  }
+
+  .style-label.show{ opacity:1; transform:translateX(0); }
+
+  @media (max-width:520px){
+    .style-wheel{ top:14px; left:14px; }
+    .style-label{ top:20px; left:70px; font-size:9px; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="gate-text">If someone gets me some kind of cup or mug, I'm going to break their spine.</div>
+  <button class="gate-ok" id="gateOk">OK</button>
+</div>
+
+<div id="site">
+<button class="style-wheel" id="styleWheel" title="Change style" aria-label="Change style">
+  <svg viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="9.5" stroke="var(--text-muted)" stroke-width="1"/>
+    <circle cx="12" cy="4" r="2" fill="#d81e2c"/>
+    <circle cx="18.9" cy="8" r="2" fill="#ff3d1a"/>
+    <circle cx="18.9" cy="16" r="2" fill="#c084fc"/>
+    <circle cx="12" cy="20" r="2" fill="#4dff6b"/>
+    <circle cx="5.1" cy="16" r="2" fill="#ff2e9a"/>
+    <circle cx="5.1" cy="8" r="2" fill="#1a1a1a"/>
+  </svg>
+</button>
+<div class="style-label" id="styleLabel">Carbon</div>
+
+<div class="content">
+  <div class="eyebrow">Marked's Studio</div>
+
+  <div class="logo-wrap">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="weave" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#0e0e10"/>
+          <rect width="3" height="6" fill="#1b1b1f"/>
+        </pattern>
+      </defs>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="url(#weave)" stroke-width="9"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#eae8e3" stroke-width="9" opacity="0.06"/>
+      <path d="M45 165 L128 25 L138 32 L150 20 L145 40 L112 100 L150 160 L145 180 L133 168 L100 108 L60 175 Z"
+            fill="url(#weave)" stroke="#eae8e3" stroke-width="1" opacity="0.98"/>
+      <path d="M155 165 L72 25 L62 32 L50 20 L55 40 L88 100 L50 160 L55 180 L67 168 L100 108 L140 175 Z"
+            fill="url(#weave)" stroke="#eae8e3" stroke-width="1" opacity="0.98"/>
+    </svg>
+  </div>
+
+  <h1>Mark's Budget Store</h1>
+  <p class="subtitle">If you don't like my suggestions, feel free to explore the internet.</p>
+
+  <div class="divider"></div>
+
+  <div class="tier-row">
+    <button class="tier-btn" data-target="tier1">$1 – 10<span class="range">Tier 01</span></button>
+    <button class="tier-btn" data-target="tier2">$10 – 20<span class="range">Tier 02</span></button>
+    <button class="tier-btn" data-target="tier3">$20+<span class="range">Tier 03</span></button>
+  </div>
+
+  <div class="panels">
+    <div class="panel" id="tier1">
+      <div class="panel-label">Tier 01 — $1 to $10</div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Hollow Knight Silksong Map Rubber</div>
+          <div class="product-note">Small item, cleared for purchase. Opens the AliExpress listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://es.aliexpress.com/item/1005009819240981.html" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Arm Rester</div>
+          <div class="product-note">Chair armrest covers, from Temu. Opens the listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://www.temu.com/es/juego-de-2-fundas-para-reposabrazos-de-sillas-de--proteccion-para-los-reposabrazos-de-sillas-de-ordenador-g-601099699704217.html" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+    </div>
+
+    <div class="panel" id="tier2">
+      <div class="panel-label">Tier 02 — $10 to $20</div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Kasane Teto Plushie</div>
+          <div class="product-note">Plush figure, from AliExpress. Opens the listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://es.aliexpress.com/item/1005010530028418.html" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">DDLC Figurines</div>
+          <div class="product-note">Slightly bigger spend, still cleared. Opens the AliExpress listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://es.aliexpress.com/item/1005012777215210.html" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Minecraft Lantern</div>
+          <div class="product-note">Another mid-range item, cleared for purchase. Opens the AliExpress listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://es.aliexpress.com/item/1005010080103773.html" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9 L21 9"/><path d="M8 4 L8 9 M16 4 L16 9"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Hollow Knight Silksong Map Game Poster</div>
+          <div class="product-note">Game map print, from Etsy. Opens the listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://www.etsy.com/de-en/listing/4544412735/hollow-knight-silksong-map-game-poster" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+    </div>
+
+    <div class="panel" id="tier3">
+      <div class="panel-label">Tier 03 — $20 and up</div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Mita (MiSide) — Garage Kit Figure</div>
+          <div class="product-note">Collectible figure kit, from Etsy. Opens the listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://www.etsy.com/listing/1879323998/mita-from-miside-doki-doki-garage-kit" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Cool Gun</div>
+          <div class="product-note">Larger item, from Amazon. Opens the listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://www.amazon.es/Pistolas-Accesorios-Mejorados-Dise%C3%B1ado-actualizaci%C3%B3n/dp/B09YQC4BB8" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M6 2 L18 2 L18 22 L6 22 Z"/><path d="M9 2 L9 22 M15 2 L15 22"/><circle cx="12" cy="7" r="1.5" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Cool Dagger</div>
+          <div class="product-note">Decorative dagger, from Amazon. Opens the listing in a new tab.</div>
+        </div>
+        <a class="product-link" href="https://www.amazon.es/Huadafun-Cuchillo-Negro-Elden-Ring/dp/B0DYPGX625" target="_blank" rel="noopener noreferrer">View item</a>
+      </div>
+      <div class="cash-row">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M6 6 L6 18 M18 6 L18 18"/></svg>
+        </div>
+        <div class="product-note">At this range, just send money. No product link needed — cash covers it cleanly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="warning-box">
+  <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M12 3 L22 20 L2 20 Z" stroke-linejoin="round"/>
+    <path d="M12 9 L12 14" stroke-linecap="round"/>
+    <circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="warning-text">
+    <strong>Warning</strong>
+    Do not buy me clothes. Although I may like what you buy me, I like to keep my stuff in my own style.
+  </div>
+</div>
+</div>
+
+<script>
+  const themes = [
+    { key:'carbon',    label:'Tactical' },
+    { key:'brutalist', label:'Brutalist' },
+    { key:'glass',     label:'Glass' },
+    { key:'terminal',  label:'Terminal' },
+    { key:'synthwave', label:'Synthwave' },
+    { key:'minimal',   label:'Minimal' }
+  ];
+  let themeIndex = 0;
+
+  const wheelBtn = document.getElementById('styleWheel');
+  const styleLabel = document.getElementById('styleLabel');
+  let labelTimeout;
+
+  wheelBtn.addEventListener('click', () => {
+    themeIndex = (themeIndex + 1) % themes.length;
+    const theme = themes[themeIndex];
+
+    if(theme.key === 'carbon'){
+      document.body.removeAttribute('data-theme');
+    } else {
+      document.body.setAttribute('data-theme', theme.key);
+    }
+
+    wheelBtn.classList.remove('spin');
+    void wheelBtn.offsetWidth;
+    wheelBtn.classList.add('spin');
+
+    styleLabel.textContent = theme.label;
+    styleLabel.classList.add('show');
+    clearTimeout(labelTimeout);
+    labelTimeout = setTimeout(() => styleLabel.classList.remove('show'), 1600);
+  });
+</script>
+
+<script>
+  document.getElementById('gateOk').addEventListener('click', () => {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('site').classList.add('revealed');
+    document.body.classList.remove('locked');
+  });
+</script>
+
+<script>
+  const buttons = document.querySelectorAll('.tier-btn');
+  const panels = document.querySelectorAll('.panel');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const isActive = btn.classList.contains('active');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('show'));
+
+      if(!isActive){
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
